@@ -36,14 +36,15 @@ export const ImageGallery = (props: ImageGalleryProps) => {
   }, [current]);
 
   useEffect(() => {
-    if (showPrivateImages) {
-      document.cookie = `${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_KEY}=${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_ON}; path=/;`;
-    } else {
-      document.cookie = `${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_KEY}=${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_OFF}; path=/;`;
-    }
+    // if (showPrivateImages) {
+    document.cookie = `${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_KEY}=${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_ON}; path=/;`;
+    // } else {
+    //   document.cookie = `${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_KEY}=${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_OFF}; path=/;`;
+    // }
   }, [showPrivateImages]);
 
-  const bucketAlias = showPrivateImages ? 'private' : 'public';
+  // const bucketAlias = showPrivateImages ? 'private' : 'public';
+  const bucketAlias = 'private';
 
   useEffect(() => {
     if (folders?.length > 0) {
@@ -98,7 +99,7 @@ export const ImageGallery = (props: ImageGalleryProps) => {
           );
         })}
       </div>
-      <div style={{ height: '0px' }}>{wooblerIsVisible ? <ScrollToTopButton /> : null}</div>
+      <div style={{ height: '0' }}>{wooblerIsVisible ? <ScrollToTopButton /> : null}</div>
     </div>
   );
 };
