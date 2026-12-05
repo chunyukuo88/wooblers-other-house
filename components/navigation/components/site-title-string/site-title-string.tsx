@@ -41,7 +41,6 @@ export function SiteTitleString(props: SiteTitleStringProps) {
   };
 
   const className = `woh__site-title-string ${isShrunken ? 'woh_site-title-string--shrunken' : ''}`;
-  console.log('isShrunken:', isShrunken);
   return (
     <h1 className={className} style={style}>
       <HomeLink pathname={pathname} isShrunken={isShrunken} />

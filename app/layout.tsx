@@ -1,5 +1,5 @@
 import { getServerSession } from 'next-auth';
-import { authOptions } from '../app/api/auth/[...nextauth]/auth';
+import { authOptions } from './api/auth/[...nextauth]/auth';
 import { ReactNode } from 'react';
 import Providers from 'store/providers';
 import { Content } from './content';
