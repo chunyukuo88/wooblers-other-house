@@ -1,22 +1,17 @@
-import { getFeatureStatus } from './flags';
 import { getMainPageImages } from '../common/http';
 import { Folder, Photo } from 'store/fetched-images/types';
 
-type GetFoldersResult = {
-  displayPrivateImages: boolean;
-  folders: Folder[];
-};
-
-export async function getFolders(searchParam: string): Promise<GetFoldersResult> {
-  const displayPrivateImages = await getFeatureStatus(searchParam);
-  const unprocessedFolders = await getMainPageImages(displayPrivateImages);
+export async function getFolders(): Promise<GetFoldersResult> {
+  const unprocessedFolders = await getMainPageImages();
   const sansThumbnails = removeThumbnails(unprocessedFolders);
-
   return {
-    displayPrivateImages,
     folders: sansThumbnails,
   };
 }
+
+type GetFoldersResult = {
+  folders: Folder[];
+};
 
 const removeThumbnails = (folders: Folder[]) => {
   if (!folders) {

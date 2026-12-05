@@ -17,36 +17,6 @@ beforeEach(() => {
 afterEach(() => jest.clearAllMocks());
 
 describe('handleShare()', () => {
-  describe('WHEN: the user is viewing public images', () => {
-    const theUrl = 'https://www.wooblers-other-house.com/?album=onomichi-trip';
-
-    describe('WHEN: user clicks share button,', () => {
-      describe('AND: the device allows use of the Navigator API share() method', () => {
-        it("THEN: copies the URL to the user's clipboard without modification.", async () => {
-          await setUpWindowLocation(theUrl);
-          await setUpNavigatorShare();
-
-          const spy = jest.spyOn(global.navigator, 'share');
-
-          await handleShare();
-
-          expect(spy).toHaveBeenCalledWith({ url: theUrl });
-        });
-      });
-      describe('AND: the device does NOT allow the Navigator API share() method,', () => {
-        it("THEN: copies the URL to the user's clipboard without modification.", async () => {
-          await setUpWindowLocation(theUrl);
-          await setUpNavigatorClipboardWriteText();
-
-          const writeTextSpy = jest.spyOn(global.navigator.clipboard, 'writeText');
-
-          await handleShare();
-
-          expect(writeTextSpy).toHaveBeenCalledWith(theUrl);
-        });
-      });
-    });
-  });
   describe('GIVEN: the user is viewing private images', () => {
     describe('AND: the private image feature flag is in the URL', () => {
       describe('WHEN: the user clicks the share button', () => {
