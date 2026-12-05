@@ -31,10 +31,6 @@ export const ImageGallery = (props: ImageGalleryProps) => {
   }, [current]);
 
   useEffect(() => {
-    document.cookie = `${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_KEY}=${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_ON}; path=/;`;
-  });
-
-  useEffect(() => {
     if (folders?.length > 0) {
       updateFetchedFolders(folders);
       const matchingFolder = folders.find((folder) => {
