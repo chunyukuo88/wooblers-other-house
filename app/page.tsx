@@ -14,8 +14,7 @@ type Params = {
 
 export default async function Page({ searchParams }: Params) {
   const params = await searchParams;
-  const privateImageQuery = params[process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_KEY!];
-  const { displayPrivateImages, folders } = await getFolders(privateImageQuery);
+  const { folders } = await getFolders();
   if (!folders.length) {
     return (
       <div id="woh__site-down-for-maintenance">
@@ -27,13 +26,7 @@ export default async function Page({ searchParams }: Params) {
   }
   const albumQueryParameter = params['album'];
   const preselectedAlbum = convertAlbumParamToFriendly(albumQueryParameter);
-  return (
-    <ImageGallery
-      folders={folders}
-      showPrivateImages={displayPrivateImages}
-      preselectedAlbum={preselectedAlbum}
-    />
-  );
+  return <ImageGallery folders={folders} preselectedAlbum={preselectedAlbum} />;
 }
 
 export const metadata: Metadata = {
