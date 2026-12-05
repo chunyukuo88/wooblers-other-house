@@ -5,18 +5,13 @@ import { ImageCard } from '@/components/galleries/image-card';
 import { emptyFolder, Folder, Photo } from 'store/fetched-images/types';
 import { getIntersectionObserver } from '@/components/navigation/components/scroll-to-top-button/utils';
 import { convertAlbumParamToFriendly } from '../../../store/utils';
+import { ImageGalleryProps } from './types';
 import '../styles.css';
 
 const ScrollToTopButton = lazy(() => import('../../navigation/components/scroll-to-top-button'));
 
-type ImageGalleryProps = {
-  folders: Folder[];
-  showPrivateImages: boolean;
-  preselectedAlbum: string;
-};
-
 export const ImageGallery = (props: ImageGalleryProps) => {
-  const { folders, preselectedAlbum, showPrivateImages } = props;
+  const { folders, preselectedAlbum } = props;
   const { currentFolder, updateCurrentFolder, updateFetchedFolders } = useMainImages();
   const { red, green, blue } = useColors();
 
@@ -34,17 +29,6 @@ export const ImageGallery = (props: ImageGalleryProps) => {
 
     return () => observer.disconnect();
   }, [current]);
-
-  useEffect(() => {
-    // if (showPrivateImages) {
-    document.cookie = `${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_KEY}=${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_ON}; path=/;`;
-    // } else {
-    //   document.cookie = `${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_KEY}=${process.env.NEXT_PUBLIC_FF_PRIVATE_IMAGES_OFF}; path=/;`;
-    // }
-  }, [showPrivateImages]);
-
-  // const bucketAlias = showPrivateImages ? 'private' : 'public';
-  const bucketAlias = 'private';
 
   useEffect(() => {
     if (folders?.length > 0) {
@@ -90,7 +74,6 @@ export const ImageGallery = (props: ImageGalleryProps) => {
                 caption={caption}
                 captions={current.captions}
                 photosLength={current.photos.length}
-                bucketAlias={bucketAlias}
                 red={red}
                 green={green}
                 blue={blue}

@@ -5,13 +5,12 @@ import { getIsAdmin } from 'store';
 import { Pencil } from '@/components/galleries/main-gallery';
 
 export function ImageCard(props: SingleCardProps) {
-  const { bucketAlias, captions, caption, file, index, photosLength, red, green, blue, albumId } =
-    props;
+  const { captions, caption, file, index, photosLength, red, green, blue, albumId } = props;
   const displayCaption = caption ? processRawCaption(caption) : '';
   const { data: session, status } = useSession();
   const isAdmin = getIsAdmin(session, status);
 
-  const srcSet = getSrcSet(cdn, bucketAlias, file);
+  const srcSet = getSrcSet(cdn, file);
   const { background, captionFontColor } = getCaptionColor({ red, green, blue });
 
   const eagerLoad = index < 3;
@@ -44,7 +43,6 @@ export function ImageCard(props: SingleCardProps) {
               index={index}
               photosLength={photosLength}
               albumId={albumId}
-              bucketAlias={bucketAlias}
             />
           ) : null}
         </span>

@@ -1,20 +1,13 @@
 'use client';
-import { MutableRefObject, ReactElement, useRef, useState } from 'react';
-import { createNewCaptions } from '@/components/galleries/main-gallery/utils';
-import { createHttpRequest, putData } from '../../../../common/http';
+import { useRef, useState } from 'react';
 import { useSession } from 'next-auth/react';
+import { createHttpRequest, putData } from '../../../../common/http';
+import { createNewCaptions } from '../utils';
+import { PencilProps } from './types';
 import './pencil.css';
 
-type PencilProps = {
-  albumId: string;
-  bucketAlias: string;
-  captions: string[];
-  index: number;
-  photosLength: number;
-};
-
 export function Pencil(props: PencilProps) {
-  const { captions, index, photosLength, albumId, bucketAlias } = props;
+  const { captions, index, photosLength, albumId } = props;
   const [modalIsVisible, setModalIsVisible] = useState(false);
   const { data: session } = useSession();
   const inputRef = useRef(null);
@@ -35,7 +28,6 @@ export function Pencil(props: PencilProps) {
       const httpRequest = createHttpRequest('PUT', session.idToken, {
         captions: updatedCaptions,
         albumId,
-        bucketAlias,
       });
       console.dir('httpRequest');
       console.dir(httpRequest);
