@@ -1,6 +1,5 @@
 type ImageCardProps = {
   caption: string;
-  bucketAlias: 'private' | 'public';
   hasShoppingCart?: boolean;
   index: number;
   red: number;
