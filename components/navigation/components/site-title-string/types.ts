@@ -3,5 +3,6 @@ export type SiteTitleStringProps = {
   gradientStart: string;
 };
 export type HomeLinkProps = {
+  isShrunken: boolean;
   pathname: string;
 };

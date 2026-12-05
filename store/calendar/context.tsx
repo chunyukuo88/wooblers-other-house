@@ -1,5 +1,5 @@
 'use client';
-import { createContext, type PropsWithChildren, useContext } from 'react';
+import { createContext, type PropsWithChildren, ReactElement, useContext } from 'react';
 import { CalendarContextValue, Season } from './types';
 
 export const initialCalendarContext = {
@@ -10,7 +10,7 @@ export const initialCalendarContext = {
 
 export const Context = createContext<CalendarContextValue>(initialCalendarContext);
 
-export function CalendarContextProvider(props: PropsWithChildren) {
+export function CalendarContextProvider(props: PropsWithChildren): ReactElement {
   const now = new Date();
   const context = {
     currentDay: now.toLocaleDateString(undefined, { weekday: 'long' }),
@@ -29,7 +29,7 @@ export function getCurrentSeason(date = new Date()): Season {
   const month = date.getMonth() + 1; // 1–12
   const day = date.getDate();
 
-  if ((month === 12 && day >= 21) || month === 1 || month === 2 || (month === 3 && day < 20)) {
+  if ((month === 12 && day >= 3) || month === 1 || month === 2 || (month === 3 && day < 20)) {
     return Season.Winter;
   }
 
