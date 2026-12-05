@@ -1,10 +1,10 @@
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { allPaths } from '../../../../allPaths';
 import { HomeLinkProps, SiteTitleStringProps } from './types';
 import { Wooblers } from '.';
 import './site-title-string.css';
-import { useEffect, useState } from 'react';
 
 export function SiteTitleString(props: SiteTitleStringProps) {
   const { fontColor, gradientStart } = props;
@@ -36,30 +36,41 @@ export function SiteTitleString(props: SiteTitleStringProps) {
     background: `${gradientStart}`,
     color: fontColor,
     transition: '0.25s ease-in',
+    cursor: 'pointer',
     textShadow,
   };
 
   const className = `woh__site-title-string ${isShrunken ? 'woh_site-title-string--shrunken' : ''}`;
-
+  console.log('isShrunken:', isShrunken);
   return (
     <h1 className={className} style={style}>
-      <HomeLink pathname={pathname} />
+      <HomeLink pathname={pathname} isShrunken={isShrunken} />
     </h1>
   );
 }
 
-const HomeLink = ({ pathname }: HomeLinkProps) => {
+const HomeLink = ({ isShrunken, pathname }: HomeLinkProps) => {
+  const shrunkenHandler = () => {
+    if (isShrunken) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return pathname === allPaths.HOME ? (
-    <div>
-      <Wooblers />
-      <div className="woh_drop-in">Other</div>
-      <div className="woh_eventual-slant">House</div>
+    <div onClick={shrunkenHandler}>
+      <PageTitle />
     </div>
   ) : (
     <Link href={allPaths.HOME}>
-      <Wooblers />
-      <div className="woh_drop-in">Other</div>
-      <div className="woh_eventual-slant">House</div>
+      <PageTitle />
     </Link>
   );
 };
+
+const PageTitle = () => (
+  <>
+    <Wooblers />
+    <div className="woh_drop-in">Other</div>
+    <div className="woh_eventual-slant">House</div>
+  </>
+);
