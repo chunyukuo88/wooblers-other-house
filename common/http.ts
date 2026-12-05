@@ -1,10 +1,8 @@
 import { errorLogger } from './logging';
 
-export async function getMainPageImages(showPrivateImages: boolean) {
+export async function getMainPageImages() {
   const endpointForBothPublicAndPrivateImages = process.env.NEXT_PUBLIC_IMAGE_SOURCE!;
-  const bucket = showPrivateImages
-    ? process.env.NEXT_PUBLIC_BUCKET_MAIN_PRIVATE!
-    : process.env.NEXT_PUBLIC_BUCKET_MAIN_PUBLIC!;
+  const bucket = process.env.NEXT_PUBLIC_BUCKET_MAIN_PRIVATE!;
 
   const url = `${endpointForBothPublicAndPrivateImages}?bucket=${bucket}`;
   try {
